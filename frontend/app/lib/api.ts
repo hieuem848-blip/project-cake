@@ -24,8 +24,16 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
     credentials: "include", // gửi cookie refreshToken
   });
 
+  if (res.status === 401) {
+  localStorage.removeItem("accessToken");
+  window.location.href = "/auth/login";
+  }
+
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ message: "Lỗi không xác định" }));
+    const err = await res.json().catch(() => ({
+      message: "Lỗi không xác định",
+    }));
+
     throw new Error(err.message || `HTTP ${res.status}`);
   }
 
